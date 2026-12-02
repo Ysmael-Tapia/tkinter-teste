@@ -1,87 +1,49 @@
 import tkinter as tk
-from tkinter import messagebox
-
-def entrar():
-    usuario = entrada_usuario.get()
-    senha = entrada_senha.get()
-
-    if usuario == "" or senha == "":
-        messagebox.showwarning(
-            "Atenção",
-            "Preencha todos os campos"
-        )
-    elif usuario == "Ysmael" and senha == "Ysmael8":
-        messagebox.showinfo(
-            "Login",
-            "Bem-vindo(a), aluno(a)!"
-        )
-    else:
-        messagebox.showerror(
-            "Erro",
-            "Usuário ou senha incorretos"
-        )
-
-
-def limpar():
-    entrada_usuario.delete(0, tk.END)
-    entrada_senha.delete(0, tk.END)
-
 
 janela = tk.Tk()
-janela.title("Tela de login")
-janela.geometry("350x250")
+janela.title("Cartão de visita")
+janela.geometry("360x200")
+janela.configure(bg="black")
 janela.resizable(False, False)
 
+faixa_topo = tk.Frame(janela, bg="", height=25, width=360)
+faixa_topo.place(x=0, y=0)
 
-titulo = tk.Label(
+lbl_nome = tk.Label(
     janela,
-    text="LOGIN",
-    font=("Arial", 20, "bold")
+    text="Ysmael Armando Santos Tapia",
+    font=("Arial", 18, "bold"),
+    fg="blue",  
+    bg="black"
 )
-titulo.grid(row=0, column=0, columnspan=2, pady=15)
+lbl_nome.place(x=20, y=45)
 
-
-texto_usuario = tk.Label(
+lbl_curso = tk.Label(
     janela,
-    text="Usuário:"
+    text="Curso: (TI)",
+    font=("Arial", 12),
+    fg="lightblue",  
+    bg="black"
 )
-texto_usuario.grid(row=1, column=0, padx=10, pady=10)
+lbl_curso.place(x=20, y=85)
 
-
-entrada_usuario = tk.Entry(janela)
-entrada_usuario.grid(row=1, column=1, padx=10, pady=10)
-
-
-texto_senha = tk.Label(
+lbl_escola = tk.Label(
     janela,
-    text="Senha:"
+    text="escola: etec alberto santos dumont",
+    font=("Arial", 11),
+    fg="lightgreen",  
+    bg="black"
 )
-texto_senha.grid(row=2, column=0, padx=10, pady=10)
+lbl_escola.place(x=20, y=115)
 
-
-entrada_senha = tk.Entry(
+btn_fechar = tk.Button(
     janela,
-    show="*"
+    text="Fechar",
+    font=("Arial", 10, "bold"),
+    fg="black",
+    bg="gray",  
+    command=janela.destroy
 )
-entrada_senha.grid(row=2, column=1, padx=10, pady=10)
-
-
-botao_entrar = tk.Button(
-    janela,
-    text="Entrar",
-    width=12,
-    command=entrar
-)
-botao_entrar.grid(row=3, column=0, padx=10, pady=15)
-
-
-botao_limpar = tk.Button(
-    janela,
-    text="Limpar",
-    width=12,
-    command=limpar
-)
-botao_limpar.grid(row=3, column=1, padx=10, pady=15)
-
+btn_fechar.place(x=275, y=155, width=65, height=28)
 
 janela.mainloop()
